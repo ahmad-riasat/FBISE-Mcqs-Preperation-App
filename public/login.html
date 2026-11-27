@@ -6,7 +6,7 @@
   <title>Sign in | EduPrep</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="auth-body">
   <header class="main-header">
     <div class="logo-area">
       <div class="logo-box" aria-hidden="true">EP</div>
@@ -17,15 +17,19 @@
     </div>
   </header>
 
-  <main class="container">
-    <section class="quiz-card" aria-labelledby="login-heading">
-      <h2 id="login-heading">Sign in</h2>
-      <p>Use your roll number and password to start practising.</p>
+  <main class="auth-container">
+    <section class="login-card" aria-labelledby="login-heading">
+      <div class="login-card-header">
+        <span class="login-badge">FBISE OMR Portal</span>
+        <h2 id="login-heading">Welcome back</h2>
+        <p class="login-subtitle">Sign in with your 6-digit roll number and password to start practising.</p>
+      </div>
 
-      <form id="login-form">
+      <form id="login-form" class="login-form" novalidate>
         <div class="form-group">
-          <label for="login-roll">Roll number</label>
+          <label for="login-roll">Roll Number</label>
           <input type="text" id="login-roll" name="roll_number" inputmode="numeric"
+                 placeholder="e.g. 100001"
                  pattern="[0-9]{6}" minlength="6" maxlength="6" required
                  autocomplete="username" aria-describedby="login-roll-error">
           <small class="error-msg" id="login-roll-error" aria-live="polite"></small>
@@ -33,17 +37,32 @@
 
         <div class="form-group">
           <label for="login-password">Password</label>
-          <input type="password" id="login-password" name="password" maxlength="72" required
-                 autocomplete="current-password" aria-describedby="login-password-error">
+          <div class="password-wrapper">
+            <input type="password" id="login-password" name="password"
+                   placeholder="Enter your password"
+                   maxlength="72" required
+                   autocomplete="current-password" aria-describedby="login-password-error">
+            <button type="button" id="toggle-password" class="toggle-pass-btn" aria-label="Show password">
+              Show
+            </button>
+          </div>
           <small class="error-msg" id="login-password-error" aria-live="polite"></small>
         </div>
 
         <p id="login-status" role="alert"></p>
 
-        <button type="submit" id="login-btn" class="btn btn-primary" disabled>Loading…</button>
+        <button type="submit" id="login-btn" class="btn btn-primary login-submit-btn" disabled>
+          Loading…
+        </button>
       </form>
 
-      <p class="paper-note">Demo account: 100001 / Demo@1234</p>
+      <div class="demo-box">
+        <div>
+          <span class="demo-label">Demo Student Account</span>
+          <span class="demo-creds"><code>100001</code> / <code>Demo@1234</code></span>
+        </div>
+        <button type="button" id="fill-demo-btn" class="demo-fill-btn">Auto-fill</button>
+      </div>
     </section>
   </main>
 
@@ -53,5 +72,27 @@
 
   <script src="js/api.js"></script>
   <script src="js/login.js"></script>
+  <script>
+    // UI-only helpers: Password visibility toggle & quick demo fill
+    const toggleBtn = document.getElementById("toggle-password");
+    const passField = document.getElementById("login-password");
+    if (toggleBtn && passField) {
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = passField.type === "password";
+        passField.type = isHidden ? "text" : "password";
+        toggleBtn.textContent = isHidden ? "Hide" : "Show";
+        toggleBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+      });
+    }
+
+    const fillDemoBtn = document.getElementById("fill-demo-btn");
+    if (fillDemoBtn) {
+      fillDemoBtn.addEventListener("click", () => {
+        document.getElementById("login-roll").value = "100001";
+        passField.value = "Demo@1234";
+        passField.focus();
+      });
+    }
+  </script>
 </body>
 </html>
