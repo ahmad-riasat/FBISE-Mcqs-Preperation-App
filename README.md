@@ -1,5 +1,8 @@
 # FBISE OMR Exam Simulator (Assignment 2 — PHP & Fetch Application)
 
+##Live URL
+-https://fbise-mcqs-preperation-es1dcp0f8-seecs-projects-145753a9.vercel.app/login.html
+
 ## Project Overview & Assigned Idea
 - **Assigned Idea # & Rule:** *(Insert your assigned idea # and instructor rule/data variant here)*
 - **Problem Solved:** Simulates an authentic FBISE Section-A OMR bubble sheet exam with a countdown timer, server-side grading, persistent attempt history, and study notes.
