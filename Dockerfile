@@ -7,5 +7,8 @@ RUN php -r "require 'src/db.php'; db()->exec(file_get_contents('database/schema.
     && php database/seed.php \
     && php database/seed-users.php
 
-EXPOSE 10000
-CMD ["php", "-S", "0.0.0.0:10000", "-t", "public"]
+ENV PORT=80
+
+EXPOSE 80
+
+CMD ["sh", "-c", "php -S 0.0.0.0:${PORT:-80} -t public"]
