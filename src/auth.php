@@ -1,5 +1,7 @@
-
 <?php
+if (headers_sent($file, $line)) {
+    error_log("OUTPUT ALREADY STARTED: $file on line $line");
+}
 declare(strict_types=1);
 
 require_once __DIR__ . '/db.php';
